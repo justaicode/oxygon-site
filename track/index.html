@@ -112,6 +112,7 @@
   .theme{margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
   .theme button{border:0;background:transparent;color:var(--dim);font:700 12px/1 inherit;padding:5px 8px;min-width:30px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
   .theme button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+  #lang{margin-left:0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;position:relative;overflow:hidden}
   .stat .k{color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;display:flex;align-items:center;gap:6px}
   .stat .v{font-weight:800;font-size:26px;letter-spacing:-.5px;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.05}
@@ -262,6 +263,10 @@
         <button type="button" data-t="light" title="Light" aria-label="Light">☀</button>
         <button type="button" data-t="dark" title="Dark" aria-label="Dark">☾</button>
       </div>
+      <div class="theme" id="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" lang="en">EN</button>
+        <button type="button" data-l="el" lang="el">ΕΛ</button>
+      </div>
       <div id="status" class="status"><span class="dot"></span><span id="status-t">—</span></div>
     </div>
 
@@ -361,6 +366,7 @@
 <script src="../app/face-dots.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="track-i18n.js"></script>
 <script>
 "use strict";
 /* ------------------------------------------------------------------ config */
@@ -834,7 +840,7 @@ function wireScrub(){
 /* ------------------------------------------------------------ init / load  */
 async function boot(){
   const token = getToken();
-  if(!token){ return showError("No race selected","Open the tracking link you were given — it should end with ?id=…"); }
+  if(!token){ return showError(T("No race selected"),T("Open the tracking link you were given — it should end with ?id=…")); }
   try{
     const plan = await rpc("public_plan", {token});
     if(!plan || !plan.raceName){ return showError(); }
@@ -847,7 +853,7 @@ async function boot(){
     setInterval(refreshPlan, PLAN_MS);
     startAgeTimer();
   }catch(e){
-    showError("Can’t reach the activity","Check your connection and refresh. "+(e.message||""));
+    showError(T("Can’t reach the activity"),T("Check your connection and refresh. ")+(e.message||""));
   }
 }
 
@@ -898,7 +904,7 @@ function setupPlan(plan){
   // that moment nothing is known about what is being followed. Those say
   // "activity", which is true of a race too.
   const kindWord = IS_WORKOUT ? "workout" : "race";
-  if($("foot-kind")) $("foot-kind").textContent = kindWord;
+  if($("foot-kind")) $("foot-kind").textContent = T(kindWord);
   TOTKM = totalKm(plan);
   TOTMIN = totalMin(plan);
   // Only the points that actually carry altitude. A recorded GPS line has gaps
@@ -906,13 +912,13 @@ function setupPlan(plan){
   // spread turns both bounds into NaN — which silently blanks the profile.
   const elevs = PTS.map(p=>num(p.elevationM)).filter(e=>e!=null);
   if(elevs.length){ MINE = Math.min(...elevs); MAXE = Math.max(...elevs); }
-  $("race-name").textContent = plan.raceName || (IS_WORKOUT ? "Workout" : "Race");
-  document.title = (plan.raceName || (IS_WORKOUT ? "Workout" : "Race")) + " · Live tracking";
-  const startTxt = (plan.startHour!=null) ? `Start ${String(plan.startHour).padStart(2,"0")}:${String(plan.startMinute||0).padStart(2,"0")}` : "";
+  $("race-name").textContent = plan.raceName || T(IS_WORKOUT ? "Workout" : "Race");
+  document.title = T("{0} · Live tracking", plan.raceName || T(IS_WORKOUT ? "Workout" : "Race"));
+  const startTxt = (plan.startHour!=null) ? T("Start {0}", `${String(plan.startHour).padStart(2,"0")}:${String(plan.startMinute||0).padStart(2,"0")}`) : "";
   // Same one-decimal rule as every other distance on the page. Rounding here is
   // what still showed "7 km" in the subtitle after the cards had been fixed.
   const distTxt = TOTKM ? `${TOTKM >= 100 ? Math.round(TOTKM) : TOTKM.toFixed(1)} km` : "";
-  const predTxt = TOTMIN ? `target ${fmtDurShort(TOTMIN*60)}` : "";
+  const predTxt = TOTMIN ? T("target {0}", fmtDurShort(TOTMIN*60)) : "";
   $("race-sub").textContent = [distTxt, predTxt, startTxt].filter(Boolean).join("  ·  ");
   $("tot-km").textContent = TOTKM ? (TOTKM >= 100 ? String(Math.round(TOTKM)) : TOTKM.toFixed(1)) : "0";
   if(plan.simulatorMode) { const s=$("status"); }
@@ -1052,7 +1058,7 @@ function batteryChip(){
   const pct = Math.max(0, Math.min(100, Math.round(LAST.battery_pct)));
   const charging = !!LAST.battery_charging;
   const color = charging ? "var(--ok)" : pct < 10 ? "var(--live)" : pct < 20 ? "var(--temp)" : "var(--dim)";
-  return `<span class="batt" style="color:${color}" title="Runner's phone battery">
+  return `<span class="batt" style="color:${color}" title="${T("Runner's phone battery")}">
     <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="3"
       fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="3" width="${16*pct/100}"
       height="8" rx="1.5" fill="currentColor"/><rect x="22.5" y="5" width="2.5" height="4" rx="1"
@@ -1066,7 +1072,7 @@ function sensorNote(missingText){
   // A runner standing on the line with a strap and a tag is publishing both;
   // telling their crew to wait for the gun while the numbers sit in `LAST` is
   // the page discarding what it was sent.
-  return raceState()==="pending" ? "waiting for start" : missingText;
+  return T(raceState()==="pending" ? "waiting for start" : missingText);
 }
 
 /* The pace the plan asks for, before there is a real one to show.
@@ -1085,9 +1091,9 @@ function targetPaceSecPerKm(){
    holding — heart rate falling relative to pace is a well-judged run, not a fault. */
 function driftBand(d){
   if(d==null || !isFinite(d)) return null;
-  if(d < 5)  return {word:"holding",  color:"var(--ok)"};
-  if(d < 10) return {word:"creeping", color:"var(--temp)"};
-  return {word:"fading", color:"var(--live)"};
+  if(d < 5)  return {word:T("holding"),  color:"var(--ok)"};
+  if(d < 10) return {word:T("creeping"), color:"var(--temp)"};
+  return {word:T("fading"), color:"var(--live)"};
 }
 
 function raceState(){
@@ -1129,8 +1135,8 @@ function render(){
   // so keep the live styling but say so, rather than looking like a dead feed.
   const isPaused = st==="live" && !!(LAST && LAST.paused);
   badge.className = "status" + (st==="live"?" live":st==="done"?" done":"");
-  $("status-t").textContent = isPaused ? "Paused"
-    : st==="live" ? "Live" : st==="done" ? "Finished" : "Not started";
+  $("status-t").textContent = T(isPaused ? "Paused"
+    : st==="live" ? "Live" : st==="done" ? "Finished" : "Not started");
 
   const km = currentKm();
   const elapsed = LAST ? num(LAST.elapsed_sec) : null;
@@ -1140,7 +1146,7 @@ function render(){
   $("elapsed").textContent = fmtDur(liveElapsed());
   $("battery").innerHTML = batteryChip();
   syncBigYou();   // the expanded map, if it's open
-  $("elapsed-lab").textContent = st==="done" ? "Finish time" : "Elapsed";
+  $("elapsed-lab").textContent = T(st==="done" ? "Finish time" : "Elapsed");
 
   // Progress.
   //
@@ -1295,7 +1301,7 @@ function render(){
                     const shown = totalSec ?? (pending ? target : null);
                     return statCard(totalSec!=null ? "Projected finish" : "Target finish",
                                     shown!=null?fmtDur(shown):"—", "",
-                                    remainSec!=null?`${fmtDurShort(remainSec)} to go`:null, "accent");
+                                    remainSec!=null?T("{0} to go", fmtDurShort(remainSec)):null, "accent");
                   })()
   ];
   // **Distance covered, with nothing to be a fraction of.**
@@ -1315,8 +1321,8 @@ function render(){
     const cpsSorted = cpsAll.slice().sort((a,b)=>a.km-b.km);
     const nextCp = cpsSorted.find(cp => !cpIsDone(cp));
     const cpSub = nextCp
-      ? (km!=null ? `next in ${Math.max(0,nextCp.km-km).toFixed(1)} km` : `next at ${nextCp.km.toFixed(TOTKM<100?1:0)} km`)
-      : "all cleared";
+      ? (km!=null ? T("next in {0} km", Math.max(0,nextCp.km-km).toFixed(1)) : T("next at {0} km", nextCp.km.toFixed(TOTKM<100?1:0)))
+      : T("all cleared");
     let cpLoc = null;
     if(nextCp){ const p = posAt(nextCp.km); if(p && isFinite(p.latitude) && isFinite(p.longitude)) cpLoc = `${p.latitude.toFixed(6)},${p.longitude.toFixed(6)}`; }
     primary.push(statCard("Checkpoints", `${cpDone}/${cpsAll.length}`, "", cpSub, "accent", null, cpLoc));
@@ -1447,13 +1453,14 @@ const CARD_ICONS = {
 };
 
 function statCard(k, v, u, sub2, cls, dotVar, link, corner){
+  k = T(k);
   const paths = CARD_ICONS[dotVar];
   const dot = dotVar
     ? (paths
         ? `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(${dotVar})">${paths}</svg>`
         : `<span class="ic" style="background:var(${dotVar})"></span>`)
     : "";
-  const pin = link ? `<button type="button" class="cardpin" aria-label="Open next checkpoint in Maps" onclick="showMapsMenu(event,'${link}')"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>Map</button>` : "";
+  const pin = link ? `<button type="button" class="cardpin" aria-label="${T("Open next checkpoint in Maps")}" onclick="showMapsMenu(event,'${link}')"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>${T("Map")}</button>` : "";
   return `<div class="stat ${cls||""}">
     ${pin}<div class="k">${dot}${k}</div>
     <div class="v">${v}<span class="u">${u||""}</span></div>
@@ -1470,7 +1477,7 @@ function showMapsMenu(ev, loc){
   const q = String(loc).split(",").map(n=>(+n).toFixed(6)).join(",");
   const m = document.createElement("div");
   m.id="mapsmenu"; m.className="mapsmenu";
-  m.innerHTML = `<div class="mm-h">Open next checkpoint</div>
+  m.innerHTML = `<div class="mm-h">${T("Open next checkpoint")}</div>
     <a href="https://maps.apple.com/?ll=${q}&q=Checkpoint" target="_blank" rel="noopener">Apple Maps</a>
     <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a>`;
   document.body.appendChild(m);
@@ -1505,16 +1512,16 @@ function renderEnergy(){
     const pending = raceState()==="pending";
     card.style.display = "";
     card.innerHTML = `
-      <h2>Energy burned</h2>
+      <h2>${T("Energy burned")}</h2>
       <div class="energy-body">
         <span style="font-size:26px;font-weight:500">0<span style="font-size:12px;color:var(--muted);margin-left:5px">kcal</span></span>
-        <span style="font-size:13px;color:var(--temp)">carbs 0 g</span>
-        <span style="font-size:13px;color:var(--humid)">fat 0 g</span>
+        <span style="font-size:13px;color:var(--temp)">${T("carbs 0 g")}</span>
+        <span style="font-size:13px;color:var(--humid)">${T("fat 0 g")}</span>
       </div>
       <div class="energy-bar"></div>
       <p style="font-size:11px;color:var(--muted);margin:8px 0 0">${
-        pending ? "Counts up once the activity starts."
-                : "No body weight on file — every figure here scales with it."}</p>`;
+        T(pending ? "Counts up once the activity starts."
+                  : "No body weight on file — every figure here scales with it.")}</p>`;
     return;
   }
   card.style.display = "";
@@ -1533,16 +1540,16 @@ function renderEnergy(){
   if(inG > 0 && carb >= 30){
     const d = carb - inG;
     gap = d > 0
-      ? `<span style="color:var(--warn,#ffb454)">took in ${inG} g · <b>−${d} g</b></span>`
-      : `<span style="color:var(--ok,#33d69f)">fuelled to plan</span>`;
+      ? `<span style="color:var(--warn,#ffb454)">${T("took in {0} g", inG)} · <b>−${d} g</b></span>`
+      : `<span style="color:var(--ok,#33d69f)">${T("fuelled to plan")}</span>`;
   }
 
   card.innerHTML = `
-    <h2>Energy burned ${rate!=null?`<span class="r">${rate} kcal/h</span>`:""}</h2>
+    <h2>${T("Energy burned")} ${rate!=null?`<span class="r">${rate} kcal/h</span>`:""}</h2>
     <div class="energy-body">
       <span style="font-size:26px;font-weight:500">${kcal.toLocaleString()}<span style="font-size:12px;color:var(--muted);margin-left:5px">kcal</span></span>
-      <span style="font-size:13px;color:var(--temp)">carbs <b>${carb} g</b></span>
-      <span style="font-size:13px;color:var(--humid)">fat ${fat} g</span>
+      <span style="font-size:13px;color:var(--temp)">${T("carbs")} <b>${carb} g</b></span>
+      <span style="font-size:13px;color:var(--humid)">${T("fat {0} g", fat)}</span>
       <span style="flex:1"></span>
       <span style="font-size:12px">${gap}</span>
     </div>
@@ -1550,7 +1557,7 @@ function renderEnergy(){
       <div style="width:${carbShare.toFixed(1)}%;background:var(--temp)"></div>
       <div style="flex:1;background:var(--humid)"></div>
     </div>
-    ${dim?`<p style="font-size:11px;color:var(--muted);margin:8px 0 0">Split estimated — no threshold test on file.</p>`:""}`;
+    ${dim?`<p style="font-size:11px;color:var(--muted);margin:8px 0 0">${T("Split estimated — no threshold test on file.")}</p>`:""}`;
 }
 
 /* --------------------------------------------------------------- profile   */
@@ -1688,7 +1695,7 @@ let BIGMAP=null, BIGYOU=null, BIGROUTE=null;
 function openBigMap(){
   const modal=$("map-modal"); if(!modal) return;
   modal.classList.remove("hidden");
-  $("map-modal-title").textContent = PLAN?.raceName || "Location";
+  $("map-modal-title").textContent = PLAN?.raceName || T("Location");
   $("map-close").focus();
   const segs = PTS.length ? routeSegments(PTS) : (LIVETRAIL.length ? [LIVETRAIL] : []);
   const latlngs = segs.flat();
@@ -1854,11 +1861,11 @@ function updateAge(){
   // signal, and still catches a genuinely dead feed quickly.
   const stale = st==="live" && sec>100;
   $("app").classList.toggle("stale", stale);
-  if(st==="done") $("age").textContent = (IS_WORKOUT ? "Workout" : "Race") + " complete";
-  else if(st==="pending") $("age").textContent = "Waiting for the start";
-  else $("age").innerHTML = stale ? `Signal paused · last update ${fmtDurShort(sec)} ago`
-                                  : `Live · updated ${sec<5?"just now":Math.round(sec)+"s ago"}`;
-  $("map-r").textContent = (st==="live" && !stale) ? "live" : "";
+  if(st==="done") $("age").textContent = T(IS_WORKOUT ? "Workout complete" : "Race complete");
+  else if(st==="pending") $("age").textContent = T("Waiting for the start");
+  else $("age").innerHTML = stale ? T("Signal paused · last update {0} ago", fmtDurShort(sec))
+                                  : (sec<5 ? T("Live · updated just now") : T("Live · updated {0}s ago", Math.round(sec)));
+  $("map-r").textContent = (st==="live" && !stale) ? T("live") : "";
 }
 
 /* ------------------------------------------------------- profile overlays  */
@@ -1889,8 +1896,8 @@ function renderPills(){
   $("prof-pills").innerHTML = PILLDEFS.map(p=>{
     const on = a[p.k];
     return `<button type="button" class="pill ${on?(SHOW[p.k]?"on":""):"off"}" data-k="${p.k}"`
-      + (on?"":` disabled title="${why[p.k]}"`)
-      + `><span class="pdot" style="background:var(${p.c})"></span>${p.l}</button>`;
+      + (on?"":` disabled title="${T(why[p.k])}"`)
+      + `><span class="pdot" style="background:var(${p.c})"></span>${T(p.l)}</button>`;
   }).join("");
 }
 let PILLS_WIRED=false;

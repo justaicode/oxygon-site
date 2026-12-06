@@ -28,11 +28,13 @@ fi
 
 mkdir -p "$SCRIPT_DIR/track"
 cp "$SRC" "$DEST"
+# The page's own scripts and styles: Greek strings (track-i18n.js) and the measurement tiles.
+for f in track-i18n.js telemetry-tiles.js telemetry-tiles.css; do cp "$(dirname "$SRC")/$f" "$SCRIPT_DIR/track/$f"; done
 python3 "$SCRIPT_DIR/scripts/version-assets.py"
 
 if git -C "$SCRIPT_DIR" diff --quiet -- track/index.html 2>/dev/null; then
   echo "track/index.html is already up to date."
 else
   echo "Updated track/index.html from the app repo. Review and commit:"
-  echo "  git add track/index.html && git commit -m 'Sync /track/ from app repo'"
+  echo "  git add track/ && git commit -m 'Sync /track/ from app repo'"
 fi

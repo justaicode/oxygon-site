@@ -4,6 +4,8 @@
   if(!globalThis["oxygon-engine"]) return;
   const E = globalThis["oxygon-engine"].app.oxygon.shared.js;
   const G = E.ActivityMetricGroupsJs, M = window.Oxygon.measurements;
+  // Strings go through track-i18n.js; English if a cached older page has not loaded it.
+  const T = window.T || ((s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i])), TX = window.TX || (s => s);
 
 
   document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 16l3.5-5"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M7 7v4M12 7v5M17 7v4"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.5 15.6 4.5 10.4A4.2 4.2 0 0 1 12 7.7a4.2 4.2 0 0 1 7.5 2.7c0 5.2-7.5 10.1-7.5 10.1z" fill="currentColor" stroke="none"/></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 19l6.5-11L13 15l2-3 7 7z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c4.6 4.6 6 8.2 6 10.8a6 6 0 0 1-12 0C6 11.2 7.4 7.6 12 3z" fill="currentColor" stroke="none"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8s5.4 4.6 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.1 1.1-3.7 2.2-4.8 0 2.1 1.1 3.2 2.2 3.2 1.6 0 1.1-4.2-1-8z" fill="currentColor" stroke="none"/></symbol><symbol id="i-cycle" viewBox="0 0 24 24"><path d="M4.2 13.4A7.8 7.8 0 0 1 17.4 7.7"/><path d="M17.8 3.9v4h-4"/><path d="M19.8 10.6A7.8 7.8 0 0 1 6.6 16.3"/><path d="M6.2 20.1v-4h4"/></symbol><symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z"/><path d="M12 8v10m5-11h3m-3 4h2"/><circle cx="12" cy="18" r="2" fill="currentColor"/></symbol><symbol id="i-bolt-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.5 15.6 4.5 10.4A4.2 4.2 0 0 1 12 7.7a4.2 4.2 0 0 1 7.5 2.7c0 5.2-7.5 10.1-7.5 10.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12.5 10.5l-2.3 3h2.3l-1 4 3.5-4.5h-2.3l1.3-2.5z" fill="currentColor" stroke="none"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.6 2.2L5.6 13h5.2l-1.4 8.8L18.4 10h-5.2z" fill="currentColor" stroke="none"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6"/></symbol></svg>');
@@ -35,7 +37,7 @@
     driftResult=E.DriftTrendJs.build({samples:E.DriftTrendJs.trace(rows),steps,pauses:context?.pauses||[],endSeconds:end,ride:["ride","bike"].includes(sport())});
     return driftResult;
   }
-  const missing=()=>({value:finished()?"Not recorded":"Waiting",unit:""});
+  const missing=()=>({value:T(finished()?"Not recorded":"Waiting"),unit:""});
   function reading(v){
     const hs=hrStats(),gs=glucStats(),ca=condAverages(),d=drift();
     const pace=LAST?.km>0 && LAST?.elapsed_sec>0 ? LAST.elapsed_sec/LAST.km : null;
@@ -47,17 +49,17 @@
       case "currentPace": case "averagePace": case "currentSpeed": case "averageSpeed": {
         const p=v.startsWith("current")?currentPace():pace, speed=p?3600/p:null;
         if(E.ActivityTileDefaultsJs.shownValue(v,speed,finished())==null)return null;
-        return one(G.formatted(v,speed),v.endsWith("Speed")?"km/h":"/km","",v==="currentPace"?"Last km":undefined);
+        return one(G.formatted(v,speed),v.endsWith("Speed")?"km/h":"/km","",v==="currentPace"?T("Last km"):undefined);
       }
-      case "heartRate": return one(LAST?.bpm,"bpm","","Heart rate now");
-      case "averageHeartRate": return one(hs?.avg,"bpm",hs?"max "+hs.max:"");
+      case "heartRate": return one(LAST?.bpm,"bpm","",T("Heart rate now"));
+      case "averageHeartRate": return one(hs?.avg,"bpm",hs?T("max {0}",hs.max):"");
       case "maximumHeartRate": return one(hs?.max,"bpm");
-      case "cardiacDrift": return d.percent==null ? one(d.valueText||"Too short") : {...one(d.valueText.replace(/\s*%$/,""),"%",d.detailText),tint:"var(--drift)"};
-      case "glucose": return one(gs?Math.round(gs.last):null,"mg/dL","","Glucose now");
+      case "cardiacDrift": return d.percent==null ? one(T(d.valueText||"Too short")) : {...one(d.valueText.replace(/\s*%$/,""),"%",TX(d.detailText)),tint:"var(--drift)"};
+      case "glucose": return one(gs?Math.round(gs.last):null,"mg/dL","",T("Glucose now"));
       case "averageGlucose": return one(gs?Math.round(gs.avg):null,"mg/dL",gs?Math.round(gs.min)+"–"+Math.round(gs.max):"");
       case "minimumGlucose": return one(gs?Math.round(gs.min):null,"mg/dL");
       case "maximumGlucose": return one(gs?Math.round(gs.max):null,"mg/dL");
-      case "temperature": return ca ? one(Math.round(ca.tempRange[0])+"–"+Math.round(ca.tempRange[1])+"° "+Math.round(ca.humid)+"%","","","Conditions") : null;
+      case "temperature": return ca ? one(Math.round(ca.tempRange[0])+"–"+Math.round(ca.tempRange[1])+"° "+Math.round(ca.humid)+"%","","",T("Conditions")) : null;
       case "averageTemperature": return one(ca?Math.round(ca.temp):null,"°");
       case "minimumTemperature": return one(ca?Math.round(ca.tempRange[0]):null,"°");
       case "maximumTemperature": return one(ca?Math.round(ca.tempRange[1]):null,"°");
@@ -87,9 +89,9 @@
     const faces = Array.from(G.availableVariants(group, AVAIL));
     const value = r.html || M.reading(r.value, r.unit, r.tint);
     return '<div class="tile measurement-tile metric-tile" data-metric-slot="' + slot + '" data-metric-group="' + group +
-      '" tabindex="0" role="button" aria-label="' + esc(G.variantTitle(variant)) + '">' +
+      '" tabindex="0" role="button" aria-label="' + esc(T(G.variantTitle(variant))) + '">' +
       '<div class="measurement-label"><span class="measurement-content">' + icon(ICONS[group], variant === "cardiacDrift" ? "drift" : ICON_CLASS[group]) +
-      esc(r.title || G.tileTitle(variant)) + "</span></div>" +
+      esc(r.title || T(G.tileTitle(variant))) + "</span></div>" +
       '<div class="measurement-value"><div class="measurement-content measurement-readings">' + value +
       window.Oxygon.faceDotsHTML(faces.length, faces.indexOf(variant)) + "</div></div>" +
       '<div class="measurement-context"><span class="measurement-content">' + esc(r.context || "") + "</span></div></div>";
@@ -128,7 +130,7 @@
     node.innerHTML = Array.from(G.tileGroupsForAvailability(sport(), AVAIL)).map(g =>
       '<button role="menuitem" data-metric-group="' + g + '"' + (g === current ? ' class="current"' : "") +
       (G.availableVariants(g, AVAIL).length ? "" : " disabled") + ">" +
-      '<span class="menu-action-icon ' + g + '">' + icon(ICONS[g] || "#i-heart", g) + "</span>" + esc(G.groupTitle(g)) +
+      '<span class="menu-action-icon ' + g + '">' + icon(ICONS[g] || "#i-heart", g) + "</span>" + esc(T(G.groupTitle(g))) +
       (g === current ? '<span class="check">' + icon("#i-check") + "</span>" : "") + "</button>").join("");
     document.body.appendChild(node);
     const r = tile.getBoundingClientRect(), box = node.getBoundingClientRect();
@@ -156,7 +158,7 @@
     (PLAN?.driftContext ? d.excluded || [] : []).forEach(x => {
       const a = X(x.start), b = X(x.end); if (!(b > a)) return;
       shade += `<rect x="${a}" y="0" width="${b - a}" height="${H}" fill="var(--text)" opacity=".08"/>`;
-      const label = E.DriftTrendJs.excludedLabel(x.reason);
+      const label = T(E.DriftTrendJs.excludedLabel(x.reason) || "") || null;
       if (label) labels += `<span class="oxm-drift-label" style="${x.reason === "coolDown" ? "right:" + (100 - b / 10) : "left:" + a / 10}%">${esc(label)}</span>`;
     });
     if (d.line && d.line.length === 2) body += `<path d="M${X(d.line[0].t)} ${Y(d.line[0].bpm)} L${X(d.line[1].t)} ${Y(d.line[1].bpm)}" stroke="var(--drift)" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/>`;
