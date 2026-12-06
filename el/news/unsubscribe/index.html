@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Ενημερώσεις Oxygon</title><link rel="stylesheet" href="/assets/unsubscribe.css?v=92ffb742767e">
+<script>(function(){var k='oxygon.lang',el=location.pathname.indexOf('/el/')===0,h=location.hash,c=null;try{c=localStorage.getItem(k);}catch(e){}var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();var w=c==='el'||c==='en'?c:(n.slice(0,2)==='el'?'el':'en');if((w==='el')!==el){history.replaceState=function(){};document.documentElement.style.visibility='hidden';location.replace((w==='el'?'/el':'')+'/news/unsubscribe/'+h);return;}addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;e.preventDefault();try{localStorage.setItem(k,a.dataset.lang);}catch(_){}location.replace(a.getAttribute('href')+h);});})();</script>
+</head><body>
+<header class="nav"><div class="wrap nav-in"><a class="brand" href="/el.html" aria-label="Oxygon home">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="#0A84FF" stroke-width="2.5"/><circle cx="16" cy="16" r="4.4" fill="#0A84FF"/></svg>
+      Oxygon
+    </a><nav class="nav-links"><a class="language" href="/news/unsubscribe/" lang="en" data-lang="en">English</a></nav></div></header>
+
+<h1>Να σταματήσουν τα ενημερωτικά email;</h1><p>Αυτό δεν επηρεάζει τη σύνδεση ούτε τα απαραίτητα email του λογαριασμού.</p>
+<form><button type="submit">Απεγγραφή</button></form><p role="status" hidden></p>
+<script>
+'use strict';
+const token = location.hash.slice(1);
+history.replaceState(null, '', location.pathname);
+const form = document.querySelector('form'), button = form.querySelector('button'), status = document.querySelector('[role=status]');
+form.addEventListener('submit', async event => {
+  event.preventDefault(); button.disabled = true;
+  try {
+    if (!/^[a-f0-9]{64}$/.test(token)) throw Error('invalid');
+    const response = await fetch('https://dtpmhkjrmdssfejvoror.supabase.co/functions/v1/news-unsubscribe', {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams({token}), signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw Error('save');
+    document.querySelector('h1').hidden = true; document.querySelector('body > p').hidden = true; form.hidden = true;
+    status.textContent = 'Δεν θα λάβεις άλλα ενημερωτικά email.';
+  } catch {
+    status.textContent = 'Δοκίμασε ξανά. Το αίτημά σου δεν αποθηκεύτηκε.';
+    button.disabled = false;
+  }
+  status.hidden = false;
+});
+</script></body></html>
