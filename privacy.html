@@ -82,7 +82,7 @@
 <main>
   <div class="eyebrow">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 30 October 2026</p>
+  <p class="updated">Last updated 13 December 2026</p>
 
   <div class="card summary">
     <h2>The short version</h2>
@@ -98,7 +98,7 @@
       <li>Your saved Favorites (pace, time, and distance combinations)</li>
       <li>Your profile (age, weight, and optional resting/maximum heart rate) and your unit, appearance, and accent colour preferences</li>
       <li>Activities you record with the app: the route (location, only while an activity is running), pace, and — if you connect them — heart rate from a strap, glucose from a sensor, and temperature/humidity from an environment tag</li>
-      <li>Training sessions you import from Strava, Apple Health, Health Connect or intervals.icu (summaries: date, distance, time, heart rate, elevation), any lab report you import, and the coach profile and training plan built from them</li>
+      <li>Training sessions you import from Apple Health, Health Connect or intervals.icu (summaries: date, distance, time, heart rate, elevation), any lab report you import, and the coach profile and training plan built from them</li>
     </ul>
     <p>Signed out, none of this leaves your device, and deleting the app deletes it.</p>
   </div>
@@ -153,7 +153,7 @@
     <ul>
       <li><strong>Supabase</strong> — hosts your account and synced data (EU region). Acts only as our processor.</li>
       <li><strong>FairyMail</strong> — delivers your sign-in code emails, and receives your email address to do so.</li>
-      <li><strong>Strava</strong> (only if you connect it). With your permission we read your activities and profile to compute your training metrics and history. What we read from Strava is shown only to you and is not put into Ask Coach. If you choose Share to Strava on a finished activity, that activity is sent to your own Strava account. That send is separate from the read. Strava may collect usage data about this integration under its API Policy. Disconnect any time in Settings → Connected apps, or at strava.com/settings/apps.</li>
+      <li><strong>Strava</strong> (only if you connect it). When you choose to share an activity you recorded in Oxygon, it is sent to your own Strava account. Oxygon does not import, store or show your other Strava activities. To keep a shared activity up to date, and to add Oxygon&#x27;s note when Strava already has the same activity from Garmin, Oxygon reads back only those activities, and only to make that update; it does not keep what it reads. It keeps the Strava ids of the activities it sent, and your Strava name and id while you are connected. Strava&#x27;s notices about your activities hold only ids and times, and are deleted a few days after they are processed. Strava may collect usage data about this integration under its API Policy. Disconnect any time in Settings → Connected apps, or at strava.com/settings/apps.</li>
       <li><strong>Apple Health</strong> (only if you allow it) — workouts, heart rate and related samples are read on your device to compute your training metrics. Nothing is written back.</li>
       <li><strong>Health Connect</strong> (Android, only if you allow it) — workouts, distance, elevation and heart rate are read on your device to compute your training metrics. Nothing is written back. Oxygon asks for history beyond the last 30 days because a training plan is built against a whole year — thirty days cannot tell a base phase from a taper. Revoke any time in Settings, or in Health Connect itself.</li>
       <li><strong>intervals.icu</strong> (only if you connect it) — with the API key you provide we read your activity summaries and wellness data to compute your training metrics and history. The key is stored on your device only. Disconnect any time in Settings.</li>
