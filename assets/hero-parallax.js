@@ -69,10 +69,10 @@
       "#top>.ox-hero-screenshot-target,#top>div[style*=\"justify-self:center\"]{width:292px!important;height:auto!important;aspect-ratio:1320/2868;background:url(\"assets/site/current-171/live.webp\") center/100% 100% no-repeat!important;border-radius:38px;overflow:visible;border:1px solid rgba(84,84,88,.6);box-shadow:0 40px 80px rgba(0,0,0,.55);perspective:900px;transform-style:preserve-3d}" +
       "#top>.ox-hero-screenshot-target>:first-child,#top>div[style*=\"justify-self:center\"]>:first-child{display:none!important}" +
       "#top>.ox-hero-screenshot-target>:not(:first-child),#top>div[style*=\"justify-self:center\"]>:not(:first-child){display:block!important;pointer-events:auto!important;will-change:transform;transform-style:preserve-3d;cursor:default;transition:border-color .25s ease,box-shadow .25s ease}" +
-      "#top>.ox-hero-screenshot-target>:nth-child(2){left:-118px!important;right:auto!important;top:165px!important;bottom:auto!important}" +
-      "#top>.ox-hero-screenshot-target>:nth-child(3){left:-104px!important;right:auto!important;top:auto!important;bottom:70px!important}" +
-      "#top>.ox-hero-screenshot-target>:nth-child(4){left:auto!important;right:-88px!important;top:125px!important;bottom:auto!important}" +
-      "#top>.ox-hero-screenshot-target>.ox-next-fuel-card{position:absolute;left:auto!important;right:-112px!important;top:auto!important;bottom:88px!important;min-width:112px;background:#212630;border:1px solid rgba(84,84,88,.6);border-radius:14px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}" +
+      "#top>.ox-hero-screenshot-target>:nth-child(2){left:auto!important;right:calc(100% + 10px)!important;white-space:nowrap;top:165px!important;bottom:auto!important}" +
+      "#top>.ox-hero-screenshot-target>:nth-child(3){left:auto!important;right:calc(100% + 10px)!important;white-space:nowrap;top:auto!important;bottom:70px!important}" +
+      "#top>.ox-hero-screenshot-target>:nth-child(4){left:calc(100% + 10px)!important;right:auto!important;white-space:nowrap;top:125px!important;bottom:auto!important}" +
+      "#top>.ox-hero-screenshot-target>.ox-next-fuel-card{position:absolute;left:calc(100% + 10px)!important;right:auto!important;top:auto!important;bottom:88px!important;min-width:112px;background:#212630;border:1px solid rgba(84,84,88,.6);border-radius:14px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}" +
       ".ox-next-fuel-label{color:#FF8A1F;font-size:10px;font-weight:800;letter-spacing:.09em;white-space:nowrap}" +
       ".ox-next-fuel-value{margin-top:2px;color:#fff;font-size:25px;font-weight:800;line-height:1}" +
       ".ox-next-fuel-value span{margin-left:4px;color:rgba(235,235,245,.56);font-size:12px;font-weight:650}" +
@@ -87,6 +87,7 @@
       "@keyframes oxMetricHoverRight{from{transform:translate3d(-2px,-2px,30px) rotateY(-6deg) scale(1)}to{transform:translate3d(-13px,-2px,48px) rotateY(2deg) scale(1.035)}}" +
       "@media(hover:hover) and (pointer:fine){#top>.ox-hero-screenshot-target>:nth-child(2):hover,#top>.ox-hero-screenshot-target>:nth-child(3):hover{animation:oxMetricHoverLeft .8s ease-in-out infinite alternate!important;border-color:rgba(10,132,255,.7)!important;box-shadow:0 20px 48px rgba(0,0,0,.58),0 0 24px rgba(10,132,255,.13)!important}#top>.ox-hero-screenshot-target>:nth-child(4):hover,#top>.ox-hero-screenshot-target>:nth-child(5):hover{animation:oxMetricHoverRight .8s ease-in-out infinite alternate!important;border-color:rgba(10,132,255,.7)!important;box-shadow:0 20px 48px rgba(0,0,0,.58),0 0 24px rgba(10,132,255,.13)!important}}" +
       "@media(max-width:767px){.ox-page-parallax-layer{inset:-12%;width:124%;height:124%;object-position:58% center}.ox-page-parallax-layer--far{opacity:.44}.ox-page-parallax-layer--mid{opacity:.13}.ox-page-parallax-layer--foreground{opacity:.08}.ox-page-parallax-shade{background:rgba(11,15,25,.42)}#top>.ox-hero-screenshot-target,#top>div[style*=\"justify-self:center\"]{width:76vw!important}#top>.ox-hero-screenshot-target>:not(:first-child),#top>div[style*=\"justify-self:center\"]>:not(:first-child){display:none!important}}" +
+      "@media(max-width:1259px){#top>.ox-hero-screenshot-target>:not(:first-child){display:none!important}}" +
       "@media(prefers-reduced-motion:reduce){.ox-page-parallax-layer{will-change:auto}#top>.ox-hero-screenshot-target>:not(:first-child){animation:none!important;transform:translateZ(18px)!important}}";
     document.head.appendChild(style);
   }
@@ -209,6 +210,7 @@
   }
 
   function configureHeroScreenshot(hero) {
+    var greek = document.documentElement.lang === "el" || /\/el(\.html)?$/.test(window.location.pathname);
     var wrapper = Array.prototype.find.call(hero.children, function (child) {
       return child.style && child.style.justifySelf === "center" && !child.querySelector("h1");
     });
@@ -222,16 +224,16 @@
       nextFuel.className = "ox-next-fuel-card";
       var label = document.createElement("div");
       label.className = "ox-next-fuel-label";
-      label.textContent = "NEXT FUEL";
+      label.textContent = greek ? "ΤΡΟΦΟΔΟΣΙΑ ΣΕ" : "NEXT FUEL";
       var value = document.createElement("div");
       value.className = "ox-next-fuel-value";
       value.appendChild(document.createTextNode("12"));
       var unit = document.createElement("span");
-      unit.textContent = "min";
+      unit.textContent = greek ? "λεπτά" : "min";
       value.appendChild(unit);
       var detail = document.createElement("div");
       detail.className = "ox-next-fuel-detail";
-      detail.textContent = "45 g carbs · 250 ml";
+      detail.textContent = greek ? "45 g υδατάνθρακες · 250 ml" : "45 g carbs · 250 ml";
       nextFuel.appendChild(label);
       nextFuel.appendChild(value);
       nextFuel.appendChild(detail);
@@ -241,7 +243,7 @@
     wrapper.setAttribute("role", "img");
     wrapper.setAttribute(
       "aria-label",
-      /\/el\.html$/.test(window.location.pathname)
+      greek
         ? "Ζωντανή δραστηριότητα Oxygon με παλμούς, γλυκόζη, συνθήκες, επόμενο σταθμό και επόμενη τροφοδοσία"
         : "Oxygon live activity with heart rate, glucose, conditions, next checkpoint and next fuel"
     );
