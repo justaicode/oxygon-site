@@ -1,9 +1,9 @@
 (function () {
   "use strict";
 
-  var SOURCE_URL = "product-explorer-fullbleed-preview.html?v=30a9693c1b99";
-  var ENGLISH_STRINGS_URL = "assets/product-explorer-en.json?v=95f909a9cff6";
-  var GREEK_STRINGS_URL = "assets/product-explorer-el.json?v=f86745e84c14";
+  var SOURCE_URL = "product-explorer-fullbleed-preview.html?v=7c3040351c97";
+  var ENGLISH_STRINGS_URL = "assets/product-explorer-en.json?v=64b04937ec06";
+  var GREEK_STRINGS_URL = "assets/product-explorer-el.json?v=0f1c80b0f952";
   var greek = /^el(?:-|$)/i.test(document.documentElement.lang);
   var LEGACY_IDS = ["features", "crew", "tools", "races"];
   var PANEL_FOR_HASH = {
