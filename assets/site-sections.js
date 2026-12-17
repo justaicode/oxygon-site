@@ -14,7 +14,7 @@
         "Live race telemetry",
         "Crew tracking",
         "90+ GPX race courses",
-        "8 free calculators",
+        "8 calculators",
         "BLE heart rate",
         "Glucose and conditions",
         "iPhone widgets",
@@ -52,7 +52,7 @@
         ],
         [
           "Do I need an account?",
-          "No account is required for the free calculators. An account is optional for features that need cross-device sync, saved plans or live sharing."
+          "Yes, and it is free. It backs your training up and keeps your devices in sync. You sign in with a code we send to your email, so there is no password to remember. Your crew doesn't need one to follow you."
         ],
         [
           "What can my crew see?",
@@ -68,11 +68,11 @@
         ],
         [
           "How does Oxygon handle my data?",
-          "Oxygon is private by design: no advertising profiles and no hidden sharing. You decide when to sync data and what to expose through a live crew link."
+          "Your training syncs between your devices through your account, on servers in the European Union. There are no ads, and your data is never sold. You choose what goes to Community, to Strava or on a live link. The Privacy Policy has the full list."
         ],
         [
           "Is Oxygon free?",
-          "Community, the calculators, activity planning and a live link are free. Oxygon Pro adds Course Planner and more fuelling products. The price is shown before you subscribe."
+          "Yes, and every feature is included. No ads, nothing to unlock, and your data is never sold. You need an account, and that is free too."
         ]
       ]
     },
@@ -85,7 +85,7 @@
         "Live δεδομένα αγώνα",
         "Παρακολούθηση από το crew",
         "90+ διαδρομές GPX",
-        "8 δωρεάν εργαλεία",
+        "8 υπολογιστές",
         "Παλμοί μέσω Bluetooth",
         "Γλυκόζη και συνθήκες",
         "Widgets στο iPhone",
@@ -123,7 +123,7 @@
         ],
         [
           "Χρειάζεται να δημιουργήσω λογαριασμό;",
-          "Όχι για τα δωρεάν εργαλεία. Ο λογαριασμός είναι προαιρετικός για λειτουργίες που χρειάζονται συγχρονισμό μεταξύ συσκευών, αποθηκευμένα πλάνα ή live κοινοποίηση."
+          "Ναι, και είναι δωρεάν. Κρατά αντίγραφο της προπόνησής σου και συγχρονίζει τις συσκευές σου. Συνδέεσαι με έναν κωδικό μίας χρήσης που σου στέλνουμε στο email, οπότε δεν έχεις password να θυμάσαι. Όσοι σε παρακολουθούν δεν χρειάζονται λογαριασμό."
         ],
         [
           "Τι μπορεί να βλέπει το crew μου;",
@@ -139,11 +139,11 @@
         ],
         [
           "Πώς διαχειρίζεται τα δεδομένα μου;",
-          "Το Oxygon έχει σχεδιαστεί με προτεραιότητα στην ιδιωτικότητα: χωρίς διαφημιστικά προφίλ και χωρίς κρυφή κοινοποίηση. Εσύ αποφασίζεις πότε θα συγχρονίσεις δεδομένα και τι θα εμφανίζεται σε ένα live crew link."
+          "Η προπόνησή σου συγχρονίζεται ανάμεσα στις συσκευές σου μέσα από τον λογαριασμό σου, σε servers στην Ευρωπαϊκή Ένωση. Δεν υπάρχουν διαφημίσεις και τα δεδομένα σου δεν πωλούνται ποτέ. Εσύ διαλέγεις τι πηγαίνει στο Community, στο Strava ή σε έναν live σύνδεσμο. Η Πολιτική Απορρήτου έχει ολόκληρη τη λίστα."
         ],
         [
           "Είναι δωρεάν το Oxygon;",
-          "Το Community, οι υπολογιστές, ο σχεδιασμός δραστηριοτήτων και ένας ζωντανός σύνδεσμος είναι δωρεάν. Το Oxygon Pro προσθέτει το Course Planner και περισσότερα προϊόντα τροφοδοσίας. Η τιμή εμφανίζεται πριν από τη συνδρομή."
+          "Ναι, με όλες τις λειτουργίες. Χωρίς διαφημίσεις, χωρίς τίποτα κλειδωμένο, και τα δεδομένα σου δεν πωλούνται ποτέ. Χρειάζεσαι λογαριασμό, και είναι κι αυτός δωρεάν."
         ]
       ]
     }
