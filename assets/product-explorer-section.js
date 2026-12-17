@@ -3,7 +3,7 @@
 
   var SOURCE_URL = "product-explorer-fullbleed-preview.html?v=7c3040351c97";
   var ENGLISH_STRINGS_URL = "assets/product-explorer-en.json?v=64b04937ec06";
-  var GREEK_STRINGS_URL = "assets/product-explorer-el.json?v=0f1c80b0f952";
+  var GREEK_STRINGS_URL = "assets/product-explorer-el.json?v=f8133f7fee9e";
   var greek = /^el(?:-|$)/i.test(document.documentElement.lang);
   var LEGACY_IDS = ["features", "crew", "tools", "races"];
   var PANEL_FOR_HASH = {
