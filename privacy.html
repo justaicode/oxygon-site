@@ -7,7 +7,7 @@
 <link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
-<meta name="description" content="How Oxygon handles your data: on-device by default, optional sync on EU servers, no ads, no tracking.">
+<meta name="description" content="How Oxygon handles your data: what stays on your device, what syncs to EU servers, and what we measure. No ads, never sold.">
 <meta name="theme-color" content="#0B0F19">
 <style>
   :root{
@@ -86,12 +86,12 @@
 
   <div class="card summary">
     <h2>The short version</h2>
-    <p>Oxygon works entirely on your device and does not require an account. If you choose to sign in, your race plans, saved products, and settings are backed up to our server so they sync across your devices. Community, if you use it, stores what you choose to share, as set out below. Ask Coach, if you use it, is set out below. There are no analytics, no advertising, and no tracking of any kind, and your data is never sold or shared for marketing.</p>
+    <p>You sign in to use Oxygon. It records on your device, and your race plans, activities, saved products and settings are backed up to our server so they sync across your devices. Community, if you use it, stores what you choose to share, as set out below. Ask Coach, if you use it, is set out below. To help you when something goes wrong and to find slow or frozen screens, we record which device and version you use, when the app was opened, how fast it starts and, on iPhone and iPad, when it froze. There is no advertising, and no tracking across other apps or websites. Your data is never sold or shared for marketing.</p>
   </div>
 
   <div class="card">
     <h2>What the app stores on your device</h2>
-    <p>Whether or not you sign in, the app saves the following locally using Apple's standard on-device storage (UserDefaults):</p>
+    <p>The app saves the following locally using Apple's standard on-device storage (UserDefaults):</p>
     <ul>
       <li>Your race plans (distances, target times, checkpoints, fuel and reminders)</li>
       <li>Products you save or scan</li>
@@ -100,18 +100,36 @@
       <li>Activities you record with the app: the route (location, only while an activity is running), pace, and — if you connect them — heart rate from a strap, glucose from a sensor, and temperature/humidity from an environment tag</li>
       <li>Training sessions you import from Apple Health, Health Connect or intervals.icu (summaries: date, distance, time, heart rate, elevation), any lab report you import, and the coach profile and training plan built from them</li>
     </ul>
-    <p>Signed out, none of this leaves your device, and deleting the app deletes it.</p>
+    <p>Deleting the app deletes this copy. What is backed up stays in your account until you delete it.</p>
   </div>
 
   <div class="card">
-    <h2>If you create an account</h2>
-    <p>Signing in is optional. It backs up your data and syncs it between your devices, and it is how Community works. If you do sign in:</p>
+    <h2>Your account</h2>
+    <p>Oxygon needs an account. It backs up your data and syncs it between your devices, and it is how Community works:</p>
     <ul>
       <li><strong>Your email address</strong> is stored to identify your account and to send you sign-in codes. There is no password.</li>
       <li><strong>Your race plans, recorded activities, imported training-session summaries, coach profile and plan, saved products, favorites, and settings</strong> — including the profile fields above (age, weight, heart rate) — are stored on our server so they can be restored on your other devices.</li>
+      <li><strong>Research and new features</strong> emails are off until you turn them on. Signing in does not turn them on: the only email it sends you is your code. We use your email address for them only while that switch is on. Turn them off in Settings, or with the link in any of those emails.</li>
     </ul>
-    <p>This data is hosted on <a href="https://supabase.com">Supabase</a> on servers in the European Union, and is protected by row-level security so that your account is the only one able to read or write your data. It is used only to provide sync. It is never sold, never shared with advertisers, and never used to profile you.</p>
+    <p>This data is hosted on <a href="https://supabase.com">Supabase</a> on servers in the European Union. No other user can read or change it, apart from what you choose to share. It is there to sync your devices and to run the features you use. We can also see the device record and the account figures below. It is never sold, never shared with advertisers, and never used to build a marketing profile of you.</p>
     <p>You can sign out at any time, which stops syncing and leaves your data on the device. To delete your account and everything stored with it, use <strong>Delete Account</strong> in Settings — it removes your account and all synced data permanently, and leaves your plans on this device. You can also email the address below.</p>
+  </div>
+
+  <div class="card" id="what-we-measure">
+    <h2>What we measure</h2>
+    <p>Each app you sign in to keeps a small device record on our server. It has:</p>
+    <ul>
+      <li>a random installation ID, made by Oxygon</li>
+      <li>the kind of device (iPhone, iPad, the model of an Android phone, or web), its system and version, and the app version. On the web, we keep the name of the system only</li>
+      <li>the first and last time the app was opened there, and the days your account was active</li>
+      <li>on iPhone, iPad and Android: how long the app took to start the last five times, and how much data it had to read</li>
+      <li>on iPhone and iPad: reports of when the app froze, with how long it lasted and where in our code it happened, and how smoothly it scrolled</li>
+    </ul>
+    <p>We use the device and version to help you when you write to us, and to know which versions are still in use. We use the days to count how many people use Oxygon. We use the start times and freeze reports to find slow screens and fix them.</p>
+    <p>The device record has no advertising identifier, no serial number, no device name, no IP address, and none of your activities or health data. Signing out deletes the record of that device. Otherwise it is deleted 90 days after the app was last opened there. The list of active days also goes after 90 days. Delete Account removes everything in it.</p>
+    <p>For each account, we can also see figures: your email address, whether you had Oxygon Pro, when the account was created and last used, how many activities it has by sport, whether they were recorded in Oxygon or imported, the date of the last one, and whether you turned on Research and new features. Your routes, heart rate, glucose and what is inside an activity are not part of these figures.</p>
+    <p>When you finish a place search in the Course Planner, we keep it with your account until you delete the account, as described under Photon below. We use it to improve the search.</p>
+    <p>None of this is sold, or shared for advertising.</p>
   </div>
 
   <div class="card" id="community">
@@ -176,11 +194,10 @@
   <div class="card">
     <h2>What the app does not do</h2>
     <ul>
-      <li>No analytics, crash reporting, or usage tracking</li>
-      <li>No advertising or ad tracking</li>
+      <li>No record of what you tap. When you send feedback, your last steps in the app go with it, unless you untick them</li>
+      <li>No advertising, no advertising identifier, and no tracking across other apps or websites</li>
       <li>No access to contacts. Photos are used only when you choose them for a Community post or a profile picture. Location is used while you record an activity, and is stored with that activity. It is also used when you tap your location in the Course Planner, to move the map there</li>
       <li>No selling or sharing of your data with third parties for their own purposes</li>
-      <li>No account required — every feature except sync and Community works signed out</li>
     </ul>
   </div>
 
