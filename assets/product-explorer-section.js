@@ -1,9 +1,9 @@
 (function () {
   "use strict";
 
-  var SOURCE_URL = "product-explorer-fullbleed-preview.html?v=20261101-complete";
-  var ENGLISH_STRINGS_URL = "assets/product-explorer-en.json?v=baf1b0d28578";
-  var GREEK_STRINGS_URL = "assets/product-explorer-el.json?v=e874f3ddeb7f";
+  var SOURCE_URL = "product-explorer-fullbleed-preview.html?v=7c3040351c97";
+  var ENGLISH_STRINGS_URL = "assets/product-explorer-en.json?v=64b04937ec06";
+  var GREEK_STRINGS_URL = "assets/product-explorer-el.json?v=f8133f7fee9e";
   var greek = /^el(?:-|$)/i.test(document.documentElement.lang);
   var LEGACY_IDS = ["features", "crew", "tools", "races"];
   var PANEL_FOR_HASH = {
@@ -400,7 +400,9 @@
           style.textContent +=
             ".activities-visual::after{content:\"Πραγματικές οθόνες της εφαρμογής\"}" +
             "@media(min-width:601px){.tool-picker-list{grid-template-columns:minmax(0,1fr);width:210px}}" +
-            "@media(max-width:600px){.activities-overview h2{font-size:clamp(18px,5vw,20px);line-height:1.1}.activity-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}";
+            "@media(max-width:600px){.activities-overview h2{font-size:clamp(18px,5vw,20px);line-height:1.1}}" +
+            "@media(max-width:1120px){.activity-steps{grid-template-columns:repeat(6,auto);justify-content:space-between}.activity-step{padding-right:0}.activity-step[aria-selected=\"true\"]::before{width:100%}}" +
+            "@media(max-width:359px){.activity-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}";
         }
         root.appendChild(style);
         root.appendChild(document.importNode(source.story, true));

@@ -7,7 +7,7 @@
 <link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
-<meta name="description" content="How Oxygon handles your data: on-device by default, optional sync on EU servers, no ads, no tracking.">
+<meta name="description" content="How Oxygon handles your data: what stays on your device, what syncs to EU servers, and what we measure. No ads, never sold.">
 <meta name="theme-color" content="#0B0F19">
 <style>
   :root{
@@ -41,7 +41,7 @@
   @media (max-width:600px){
     .nav-links a.hide-sm{display:none;}
     .wrap{padding:0 16px;}
-    .nav-in{gap:8px;height:auto;min-height:64px;padding:10px 0;}
+    .nav-in{gap:8px;height:auto;min-height:64px;padding:10px 24px;}
     .nav-links{gap:8px 10px;flex-wrap:wrap;justify-content:flex-end;min-width:0;}
     .nav-cta{padding:8px 12px;font-size:13px;}
   }
@@ -82,16 +82,16 @@
 <main>
   <div class="eyebrow">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 13 December 2026</p>
+  <p class="updated">Last updated 23 December 2026</p>
 
   <div class="card summary">
     <h2>The short version</h2>
-    <p>Oxygon works entirely on your device and does not require an account. If you choose to sign in, your race plans, saved products, and settings are backed up to our server so they sync across your devices. Community, if you use it, stores what you choose to share, as set out below. Ask Coach, if you use it, is set out below. There are no analytics, no advertising, and no tracking of any kind, and your data is never sold or shared for marketing.</p>
+    <p>You sign in to use Oxygon. It records on your device, and your race plans, activities, saved products and settings are backed up to our server so they sync across your devices. Community, if you use it, stores what you choose to share, as set out below. Ask Coach, if you use it, is set out below. To help you when something goes wrong and to find slow or frozen screens, we record which device and version you use, when the app was opened, how fast it starts and, on iPhone and iPad, when it froze. There is no advertising, and no tracking across other apps or websites. Your data is never sold or shared for marketing.</p>
   </div>
 
   <div class="card">
     <h2>What the app stores on your device</h2>
-    <p>Whether or not you sign in, the app saves the following locally using Apple's standard on-device storage (UserDefaults):</p>
+    <p>The app saves the following locally using Apple's standard on-device storage (UserDefaults):</p>
     <ul>
       <li>Your race plans (distances, target times, checkpoints, fuel and reminders)</li>
       <li>Products you save or scan</li>
@@ -100,18 +100,36 @@
       <li>Activities you record with the app: the route (location, only while an activity is running), pace, and — if you connect them — heart rate from a strap, glucose from a sensor, and temperature/humidity from an environment tag</li>
       <li>Training sessions you import from Apple Health, Health Connect or intervals.icu (summaries: date, distance, time, heart rate, elevation), any lab report you import, and the coach profile and training plan built from them</li>
     </ul>
-    <p>Signed out, none of this leaves your device, and deleting the app deletes it.</p>
+    <p>Deleting the app deletes this copy. What is backed up stays in your account until you delete it.</p>
   </div>
 
   <div class="card">
-    <h2>If you create an account</h2>
-    <p>Signing in is optional. It backs up your data and syncs it between your devices, and it is how Community works. If you do sign in:</p>
+    <h2>Your account</h2>
+    <p>Oxygon needs an account. It backs up your data and syncs it between your devices, and it is how Community works:</p>
     <ul>
       <li><strong>Your email address</strong> is stored to identify your account and to send you sign-in codes. There is no password.</li>
       <li><strong>Your race plans, recorded activities, imported training-session summaries, coach profile and plan, saved products, favorites, and settings</strong> — including the profile fields above (age, weight, heart rate) — are stored on our server so they can be restored on your other devices.</li>
+      <li><strong>Research and new features</strong> emails are off until you turn them on. Signing in does not turn them on: the only email it sends you is your code. We use your email address for them only while that switch is on. Turn them off in Settings, or with the link in any of those emails.</li>
     </ul>
-    <p>This data is hosted on <a href="https://supabase.com">Supabase</a> on servers in the European Union, and is protected by row-level security so that your account is the only one able to read or write your data. It is used only to provide sync. It is never sold, never shared with advertisers, and never used to profile you.</p>
-    <p>You can sign out at any time, which stops syncing and leaves your data on the device. To delete your account and everything stored with it, use <strong>Delete Account</strong> in Settings — it removes your account and all synced data permanently, and leaves your plans on this device. You can also email the address below.</p>
+    <p>This data is hosted on <a href="https://supabase.com">Supabase</a> on servers in the European Union. No other user can read or change it, apart from what you choose to share. It is there to sync your devices and to run the features you use. We can also see the device record and the account figures below. It is never sold, never shared with advertisers, and never used to build a marketing profile of you.</p>
+    <p>You can sign out at any time, which stops syncing and leaves your data on the device. To delete your account, use <strong>Delete Account</strong> in Settings — it removes your account and all synced data permanently, and leaves your plans on this device. Feedback you have sent us is not removed with it: your messages stay in our feedback list, in our private issue list on GitHub and in our support mailbox. Write to support@oxygon.app and we will remove them. You can also email the address below.</p>
+  </div>
+
+  <div class="card" id="what-we-measure">
+    <h2>What we measure</h2>
+    <p>Each app you sign in to keeps a small device record on our server. It has:</p>
+    <ul>
+      <li>a random installation ID, made by Oxygon</li>
+      <li>the kind of device (iPhone, iPad, the model of an Android phone, or web), its system and version, and the app version. On the web, we keep the name of the system only</li>
+      <li>the first and last time the app was opened there, and the days your account was active</li>
+      <li>on iPhone, iPad and Android: how long the app took to start the last five times, and how much data it had to read</li>
+      <li>on iPhone and iPad: reports of when the app froze, with how long it lasted and where in our code it happened, and how smoothly it scrolled</li>
+    </ul>
+    <p>We use the device and version to help you when you write to us, and to know which versions are still in use. We use the days to count how many people use Oxygon. We use the start times and freeze reports to find slow screens and fix them.</p>
+    <p>The device record has no advertising identifier, no serial number, no device name, no IP address, and none of your activities or health data. Signing out deletes the record of that device. Otherwise it is deleted 90 days after the app was last opened there. The list of active days also goes after 90 days. Delete Account removes everything in it.</p>
+    <p>For each account, we can also see figures: your email address, whether you had Oxygon Pro, when the account was created and last used, how many activities it has by sport, whether they were recorded in Oxygon or imported, the date of the last one, and whether you turned on Research and new features. Your routes, heart rate, glucose and what is inside an activity are not part of these figures.</p>
+    <p>When you finish a place search in the Course Planner, we keep it with your account until you delete the account, as described under Photon below. We use it to improve the search.</p>
+    <p>None of this is sold, or shared for advertising.</p>
   </div>
 
   <div class="card" id="community">
@@ -131,7 +149,7 @@
 
   <div class="card" id="ask-coach">
     <h2>Ask Coach</h2>
-    <p>Ask Coach is optional. On iPhone, iPad and the web, a Pro account can ask a question about training. The answer states what stands out in the facts. It does not advise, and it does not build or change a plan.</p>
+    <p>Ask Coach is optional. It is not open to everyone yet. Where it is on, you can ask a question about training on iPhone, iPad and the web. The answer states what stands out in the facts. It does not advise, and it does not build or change a plan.</p>
     <p>When you ask, the app sends the question to our Supabase edge function, coach-ask. That function sends it on to Anthropic's API. The model is claude-opus-5-5. The function writes nothing down: it has no store for the question or the answer.</p>
     <p>With the question, the request includes:</p>
     <ul>
@@ -142,7 +160,7 @@
       <li><strong>Plans</strong> — the name, sport and day of your plans</li>
       <li><strong>The question</strong>, and a recent part of this conversation</li>
     </ul>
-    <p>Notes and glucose can be sensitive. They are included so the answer can use what you already keep in the app. An activity that exists only as Strava data is left out of the request.</p>
+    <p>Notes and glucose can be sensitive. They are included so the answer can use what you already keep in the app.</p>
     <p><strong>Conversation history.</strong> The conversation stays on the device. It is not part of account sync. On iPhone and iPad it is a file in the app's documents, ask-coach-history.json. On the web it is in this browser's local storage, under oxygon.ask-coach.v1. A recent part of that history is sent with the next question.</p>
     <p><strong>Deletion.</strong> In Ask Coach, open History and use <strong>Clear history</strong>. That removes the conversation from the device. Deleting the app removes the iPhone and iPad file. Clearing this site's stored data removes the web copy. <strong>Delete Account</strong> removes the synced account. It does not, by itself, remove a conversation that lives only on the device. Use Clear history for that.</p>
     <p><strong>Anthropic.</strong> The request is sent so Anthropic can write the answer. Anthropic does not use API inputs or outputs to train its models by default, as described in its <a href="https://www.anthropic.com/legal/commercial-terms">Commercial Terms</a> and <a href="https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training">commercial data-use policy</a>. Its <a href="https://privacy.anthropic.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">retention policy</a> says API inputs and outputs are normally deleted within 30 days, with exceptions for longer-retention features, separate agreements, feedback, safety enforcement and legal requirements.</p>
@@ -152,14 +170,22 @@
     <h2>Third parties we rely on</h2>
     <ul>
       <li><strong>Supabase</strong> — hosts your account and synced data (EU region). Acts only as our processor.</li>
-      <li><strong>FairyMail</strong> — delivers your sign-in code emails, and receives your email address to do so.</li>
-      <li><strong>Strava</strong> (only if you connect it). When you choose to share an activity you recorded in Oxygon, it is sent to your own Strava account. Oxygon does not import, store or show your other Strava activities. To keep a shared activity up to date, Oxygon reads back only the activities it sent, and only to make that update; it does not keep what it reads. It never changes an activity it did not send, such as one your watch already put on Strava. It keeps the Strava ids of the activities it sent, and your Strava name and id while you are connected. Strava&#x27;s notices about your activities hold only ids and times, and are deleted a few days after they are processed. Strava may collect usage data about this integration under its API Policy. Disconnect any time in Settings → Connected apps, or at strava.com/settings/apps.</li>
-      <li><strong>Apple Health</strong> (only if you allow it) — workouts, heart rate and related samples are read on your device to compute your training metrics. Nothing is written back.</li>
-      <li><strong>Health Connect</strong> (Android, only if you allow it) — workouts, distance, elevation and heart rate are read on your device to compute your training metrics. Nothing is written back. Oxygon asks for history beyond the last 30 days because a training plan is built against a whole year — thirty days cannot tell a base phase from a taper. Revoke any time in Settings, or in Health Connect itself.</li>
-      <li><strong>intervals.icu</strong> (only if you connect it) — with the API key you provide we read your activity summaries and wellness data to compute your training metrics and history. The key is stored on your device only. Disconnect any time in Settings.</li>
-      <li><strong>Anthropic</strong> — Ask Coach is described in its own section. When you ask the race assistant a question, the question, your plan and your interview answers are sent to Anthropic's API to produce the reply. If you import a lab report, the document itself is sent there too, once, so its stage table can be read; nothing it returns is used until you have checked it on screen. Strava data is never included. Anthropic does not use API inputs or outputs to train its models by default, as described in its <a href="https://www.anthropic.com/legal/commercial-terms">Commercial Terms</a> and <a href="https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training">commercial data-use policy</a>. Its <a href="https://privacy.anthropic.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">retention policy</a> says API inputs and outputs are normally deleted within 30 days, with exceptions for longer-retention features, separate agreements, feedback, safety enforcement and legal requirements.</li>
-      <li><strong>Open-Meteo</strong> — the forecast for a race location is fetched from their public weather API; only coordinates and dates are sent.</li>
-      <li><strong>MapTiler</strong> — maps are drawn from MapTiler's tiles: a course, the small map on a route card, and a replay. The route card is drawn on our server, and MapTiler then receives only the map area being drawn, from us, not your account. When the app shows a map, your device requests the tiles for the area on screen. A replay may also send the coordinate at the start of the route so the place can be named. MapTiler does not receive your account.</li>
+      <li><strong>FairyMail</strong> — delivers your sign-in code emails, and receives your email address to do so. If you turn on Research and new features, it delivers those emails too. It also carries the feedback you send us to our support address, with your message and your email address so we can reply, and Community reports to the people who review them.</li>
+      <li><strong>GraphHopper</strong> — works out the roads and paths for a course. When you draw a course that follows roads, ask for suggested courses, or look up the surface of a course you uploaded, our server sends it the points of the course, or the starting point and the distance you asked for, with the kind of route you want. On Android, it also gets points from your course when you ride it, and your position if you leave it, to find the way. It does not receive your name, your email or your account.</li>
+      <li><strong>RevenueCat</strong> — only in versions of the app from before 1.3.20, which still have Oxygon Pro. When you are signed in there, it receives your account id (a random code, not your email). Update Oxygon and the app no longer contacts it. If you had a subscription, our server keeps the date it runs until. We do not send RevenueCat your name, your email or your activities.</li>
+      <li><strong>Photon, by komoot</strong> — finds places when you search in the Course Planner. It receives the words you type and the middle of the map you are looking at, not your account. When a search is finished, we keep it with your account on our server: the words, the middle of the map, how many places came back and which one you picked. We use it to improve the search.</li>
+      <li><strong>OpenStreetMap</strong> — on the web and Android, some maps are drawn from its tiles. Your device requests the tiles for the area on screen. It does not receive your account.</li>
+      <li><strong>Apple Maps</strong> (iPhone and iPad) — draws most maps. It also receives the coordinates when the app names the street you are riding on, finds the way back to a course you have left, or names the start and finish of a course you send to the library. On Android, those two places are named by your phone's own place lookup.</li>
+      <li><strong>Apple Push Notification service</strong> (iPhone and iPad, only if you allow notifications) — delivers notifications to your other devices, such as a checkpoint passed or a reminder. It receives the text of the notification.</li>
+      <li><strong>GitHub</strong> — when you send feedback, we file it in our private issue list there: your message, the kind of device and app version, the screens you were on, the activity it is about unless you leave it out, and your email address with most letters hidden. A screenshot or diagnostics file stays on our server; only its storage path is in the list, and that path includes your account id.</li>
+      <li><strong>unpkg and jsDelivr</strong> — on the web, the maps and the 3D replay load their code from these two public libraries. As with any website, they see the request, not your account.</li>
+      <li><strong>Strava</strong> (only if you connect it). When you choose to share an activity you recorded in Oxygon, it is sent to your own Strava account. Oxygon does not import, store or show your other Strava activities. To keep a shared activity up to date, Oxygon reads back only the activities it sent, and only to make that update; it does not keep what it reads. It never changes an activity it did not send, such as one your watch already put on Strava. Nothing Oxygon gets from Strava is put into Ask Coach or any AI request. It keeps the Strava ids of the activities it sent, and your Strava name and id while you are connected. Strava&#x27;s notices about your activities hold only ids and times, and are deleted a few days after they are processed. Strava may collect usage data about this integration under its API Policy. Disconnect any time in Settings → Connected apps, or at strava.com/settings/apps.</li>
+      <li><strong>Apple Health</strong> (only if you allow it) — workouts and routes, distance, heart rate, sleep, weight, glucose and related samples are read on your device to compute your training metrics. Nothing is written back.</li>
+      <li><strong>Health Connect</strong> (Android, only if you allow it) — workouts, distance, elevation, heart rate and glucose are read on your device to compute your training metrics. Nothing is written back. Oxygon asks for history beyond the last 30 days because a training plan is built against a whole year — thirty days cannot tell a base phase from a taper. Revoke any time in Settings, or in Health Connect itself.</li>
+      <li><strong>intervals.icu</strong> (only if you connect it) — with your sign-in there, or the API key you provide, we read your activity summaries, recordings and wellness data to compute your training metrics and history. The sign-in or key is stored on your device only. Disconnect any time in Settings.</li>
+      <li><strong>Anthropic</strong> — Ask Coach is described in its own section. When you ask the race assistant a question, the question, your plan and your interview answers are sent to Anthropic's API to produce the reply. On the web, when you ask the plan editor to change a fuelling plan, your sentence and that plan are sent; when you take checkpoints from a file, the file is sent. If you import a lab report, the document itself is sent there too, once, so its stage table can be read; nothing it returns is used until you have checked it on screen. Strava data is never included. Anthropic does not use API inputs or outputs to train its models by default, as described in its <a href="https://www.anthropic.com/legal/commercial-terms">Commercial Terms</a> and <a href="https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training">commercial data-use policy</a>. Its <a href="https://privacy.anthropic.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">retention policy</a> says API inputs and outputs are normally deleted within 30 days, with exceptions for longer-retention features, separate agreements, feedback, safety enforcement and legal requirements.</li>
+      <li><strong>Open-Meteo</strong> — the forecast for a race location is fetched from their public weather API. On iPhone and iPad, it also gives the temperature and humidity where you are, about every five minutes, while you record an activity. Only coordinates and dates are sent.</li>
+      <li><strong>MapTiler</strong> — some maps are drawn from MapTiler's tiles: the Outdoor map in the Course Planner, its Satellite map on the web and Android, the small map on a route card, and a replay. The route card is drawn on our server, and MapTiler then receives only the map area being drawn, from us, not your account. When the app shows a map, your device requests the tiles for the area on screen. A replay may also send the coordinate at the start of the route so the place can be named. MapTiler does not receive your account.</li>
       <li><strong>Crew link</strong> (only if you share one). While an activity is running, your position, pace, heart rate and glucose are published to a private link you choose to share, so your crew can follow you. On an outdoor activity, the route so far is published with it, about once a minute, so someone who opens the link after you have started can see the path, not only the latest point. Anyone with the link can see it for the duration of the activity. Sharing the link is your choice. We do not check who opens it. When the activity stops, the live page stops updating.</li>
       <li><strong>Open Food Facts</strong> — when you scan a product barcode, the barcode is sent to their public database to look up its nutrition. No personal data or account information is included in that request.</li>
     </ul>
@@ -168,11 +194,10 @@
   <div class="card">
     <h2>What the app does not do</h2>
     <ul>
-      <li>No analytics, crash reporting, or usage tracking</li>
-      <li>No advertising or ad tracking</li>
-      <li>No access to contacts. Photos are used only when you choose them for a Community post or a profile picture. Location is used only while you record an activity and is stored with that activity</li>
+      <li>No record of what you tap. When you send feedback, your last steps in the app go with it, unless you untick them</li>
+      <li>No advertising, no advertising identifier, and no tracking across other apps or websites</li>
+      <li>No access to contacts. Photos are used only when you choose them for a Community post or a profile picture. Location is used while you record an activity, and is stored with that activity. It is also used when you tap your location in the Course Planner, to move the map there</li>
       <li>No selling or sharing of your data with third parties for their own purposes</li>
-      <li>No account required — every feature except sync and Community works signed out</li>
     </ul>
   </div>
 
