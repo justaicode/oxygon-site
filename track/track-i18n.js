@@ -72,7 +72,7 @@
     "waiting for start": "αναμονή εκκίνησης", "no strap": "χωρίς ζώνη", "needs distance": "θέλει απόσταση",
     "needs heart rate": "θέλει παλμούς", "not connected": "χωρίς σύνδεση", "no forecast": "χωρίς πρόγνωση",
     "Avg heart rate": "Μέσοι παλμοί", "Avg glucose": "Μέση γλυκόζη", "Avg conditions": "Μέσες συνθήκες",
-    "Not recorded": "Χωρίς δεδομένα", "Waiting": "Αναμονή", "Too short": "Πολύ σύντομο",
+    "Not recorded": "Χωρίς δεδομένα", "Waiting": "Αναμονή", "Too short": "Πολύ σύντομο", "Too steep": "Πολύ απότομο",
     "Heart rate now": "Παλμοί τώρα", "Glucose now": "Γλυκόζη τώρα", "max {0}": "μέγ. {0}",
     "HR trend {0} bpm/h": "Τάση παλμών {0} bpm/h", "{0} bpm over {1} reps": "{0} bpm σε {1} επαναλήψεις",
     "Measurement": "Μέτρηση",

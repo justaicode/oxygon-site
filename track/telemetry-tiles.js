@@ -34,8 +34,21 @@
     const context=PLAN?.driftContext;
     const end=LAST?.elapsed_sec || rows.at(-1)?.t || 0;
     const steps=context ? E.DriftTrendJs.steps({recorded:context.stepTimeline,segments:context.segments,sport:sport(),endSeconds:end,openEnded:OPEN_ENDED,poolLength:context.poolLength,poolUnit:context.poolUnit}) : [];
-    driftResult=E.DriftTrendJs.build({samples:E.DriftTrendJs.trace(rows),steps,pauses:context?.pauses||[],endSeconds:end,ride:["ride","bike"].includes(sport())});
+    driftResult=E.DriftTrendJs.build({samples:flatTrace(rows),steps,pauses:context?.pauses||[],endSeconds:end,ride:["ride","bike"].includes(sport()),ground:ground()});
     return driftResult;
+  }
+  // What the runner climbed so far, on the course's heights (shared ClimbEffort, 27 Dec 2026). A treadmill has none here.
+  let groundKept=null,groundKey=null;
+  function ground(){
+    if(TREADMILL || sport()!=="run") return null;
+    const km=LAST?.km, key=[PTS.length,Math.round((km||0)*20)].join();
+    if(key!==groundKey || groundKept?.points!==PTS){groundKey=key;groundKept={points:PTS,value:E.ClimbEffortJs.ground(PTS.filter(p=>p.distanceKm<=(km||0)).map(p=>({km:p.distanceKm,altitudeM:p.elevationM})),false,null)};}
+    return groundKept.value;
+  }
+  /** The heart-rate rows with their speeds on the flat, for drift and m/beat. */
+  function flatTrace(rows){
+    const flat=ground(), all=E.DriftTrendJs.trace(rows), km=new Map(rows.map(q=>[q.t,q.km]));
+    return flat ? all.map(p=>p.speed==null?p:Object.assign(p,{speed:p.speed*E.ClimbEffortJs.cost(flat,p.t,km.get(p.t) ?? null)})) : all;
   }
   const missing=()=>({value:T(finished()?"Not recorded":"Waiting"),unit:""});
   function reading(v){
@@ -67,8 +80,8 @@
       case "averageHumidity": return one(ca?Math.round(ca.humid):null,"%");
       case "metresPerBeat": {
         const modality=TREADMILL?"run.treadmill":sport();
-        const result=finished()?E.EfficiencyJs.finished(modality,LAST?.km,LAST?.elapsed_sec,hs?.avg??null,TREADMILL):
-          E.EfficiencyJs.live(modality,E.DriftTrendJs.trace(hrPoints()).map(p=>({seconds:p.t,speedMps:p.speed==null?null:p.speed/3.6,heartRateBpm:p.bpm})),LAST?.elapsed_sec||0);
+        const result=finished()?E.EfficiencyJs.finished(modality,LAST?.km,LAST?.elapsed_sec,hs?.avg??null,TREADMILL,E.ClimbEffortJs.groundRatio(ground())):
+          E.EfficiencyJs.live(modality,flatTrace(hrPoints()).map(p=>({seconds:p.t,speedMps:p.speed==null?null:p.speed/3.6,heartRateBpm:p.bpm})),LAST?.elapsed_sec||0,null);
         return result?.state==="ready"?one(result.value.toFixed(2),E.EfficiencyJs.unit()):null;
       }
       case "energyBurned": return one(LAST?.energy?.kcal>0?Math.round(LAST.energy.kcal):null,"kcal");
