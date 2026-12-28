@@ -48,6 +48,10 @@
     "Live · updated just now": "Ζωντανά · μόλις ενημερώθηκε",
     "Live · updated {0}s ago": "Ζωντανά · ενημερώθηκε πριν από {0} δευτ.",
     "Runner's phone battery": "Μπαταρία κινητού του αθλητή",
+    "Athlete's Watch battery": "Μπαταρία ρολογιού του αθλητή",
+    // An Apple Watch's own link
+    "Run": "Τρέξιμο", "Treadmill": "Διάδρομος", "Ride": "Ποδήλατο", "Indoor ride": "Στατικό ποδήλατο",
+    "Strength": "Ενδυνάμωση", "Yoga": "Γιόγκα", "Sauna": "Σάουνα", "Next activity": "Επόμενη δραστηριότητα",
     // Chart
     "HR": "Παλμοί", "Temp": "Θερμ.", "Humidity": "Υγρασία", "Glucose": "Γλυκόζη",
     "No forecast fetched for this event": "Δεν υπάρχει πρόγνωση καιρού για αυτή τη διοργάνωση",

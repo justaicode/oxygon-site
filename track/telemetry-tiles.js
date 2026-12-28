@@ -15,14 +15,16 @@
     energy: "#i-flame", power: "#i-bolt", cadence: "#i-cycle", conditions: "#i-thermometer", efficiency: "#i-bolt-heart" };
   const ICON_CLASS = { heart: "pink", glucose: "glucose", conditions: "temperature", efficiency: "efficiency" };
 
-  const SLOTS = ["pace", "distance", "hr", "drift", "glucose", "conditions"];
+  // Strength, Yoga and Sauna have no pace, no distance and nothing to drift.
+  const still = () => ["strength", "yoga", "sauna"].includes(PLAN?.activityKind);
+  const slots = () => still() ? ["hr", "peak", "glucose", "conditions"] : ["pace", "distance", "hr", "drift", "glucose", "conditions"];
   const sport = () => PLAN?.activityKind || "run";
   const finished = () => raceState() === "done";
   const storeKey = () => "oxygon.track.tiles.v1." + sport();
   let choices = {}, loadedKey = null;
   function loadChoices(){ if(loadedKey===storeKey()) return; loadedKey=storeKey();try{const saved=JSON.parse(localStorage.getItem(loadedKey)||"{}");choices=saved && typeof saved==="object" ? saved : {};}catch{choices={};} }
   function save(){try{localStorage.setItem(storeKey(),JSON.stringify(choices));}catch{}}
-  function defaults(){return [finished()?"averagePace":"currentPace","distance",finished()?"averageHeartRate":"heartRate","cardiacDrift",finished()?"averageGlucose":"glucose","temperature"];}
+  function defaults(){return still() ? [finished()?"averageHeartRate":"heartRate","maximumHeartRate",finished()?"averageGlucose":"glucose","temperature"] : [finished()?"averagePace":"currentPace","distance",finished()?"averageHeartRate":"heartRate","cardiacDrift",finished()?"averageGlucose":"glucose","temperature"];}
   let driftKey=null, driftResult=null, driftAt=0, driftContextKey=null;
   function drift(){
     const rows=hrPoints().filter(q=>Number.isFinite(q.t));
@@ -95,7 +97,7 @@
     for(const g of Array.from(G.tileGroupsForModality(sport())))for(const v of Array.from(G.variantIDs(g)))if(reading(v) && (v!=="cardiacDrift" || hrPoints().length))ids.push(v);
     return G.tileAvailable(finished()?"summary.web":"live.web",sport(),ids.join(","));
   }
-  function variant(slot){const i=SLOTS.indexOf(slot),saved=choices[slot];return saved && G.groupID(saved) ? (G.select(G.groupID(saved),saved,AVAIL)||defaults()[i]) : defaults()[i];}
+  function variant(slot){const i=slots().indexOf(slot),saved=choices[slot];return saved && G.groupID(saved) ? (G.select(G.groupID(saved),saved,AVAIL)||defaults()[i]) : defaults()[i];}
 
   function tileHTML(slot, variant) {
     const group = G.groupID(variant), r = reading(variant) || missing();
@@ -112,9 +114,9 @@
 
   function drawTiles() {
     loadChoices(); AVAIL=availability();
-    const tiles = SLOTS.map(slot => tileHTML(slot, variant(slot)));
+    const tiles = slots().map(slot => tileHTML(slot, variant(slot)));
     // Layout A: 3×2 tiles in the left column at desktop, 2×3 on narrower widths.
-    const rows = '<div class="measurement-grid" data-fixed-columns="' + (innerWidth >= 620 ? 3 : 2) + '">' + tiles.join("") + "</div>";
+    const rows = '<div class="measurement-grid" data-fixed-columns="' + (innerWidth >= 620 && !still() ? 3 : 2) + '">' + tiles.join("") + "</div>";
     let host = document.getElementById("oxm-tiles");
     if (!host) {
       host = document.createElement("div"); host.id = "oxm-tiles"; host.className = "oxm-app oxm-tiles";

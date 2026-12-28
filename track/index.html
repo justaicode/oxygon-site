@@ -174,6 +174,7 @@
   .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
   .layout{display:grid;gap:16px;grid-template-columns:1fr}
   .left-col,.right-col{display:contents}
+  .watch #chart-card{order:1}
   @media (min-width:1100px){
     .wrap{max-width:1240px;padding:18px 24px 40px}
     .layout{grid-template-columns:1fr 1fr;align-items:stretch}
@@ -189,6 +190,11 @@
     #map-card.hidden + #chart-card{display:flex;flex-direction:column;flex:1 1 auto;margin-top:0}
     #map-card.hidden + #chart-card .profwrap{display:flex;flex:1 1 auto;min-height:110px}
     #map-card.hidden + #chart-card .profile{flex:1 1 auto;height:auto;min-height:110px}
+    /* A Watch's page: the map has the right side to itself, the chart the room under the energy. */
+    .watch #energy-card{flex:0 0 auto}
+    .watch .left-col #chart-card{display:flex;flex-direction:column;flex:1 1 auto}
+    .watch .left-col #chart-card .profwrap{display:flex;flex:1 1 auto;min-height:150px}
+    .watch .left-col #chart-card .profile{flex:1 1 auto;height:auto;min-height:150px}
     #energy-card{display:flex;flex-direction:column;flex:1 1 auto;margin-top:16px}
     .energy-body{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:2px 0 10px}
     .energy-bar{margin-top:auto;display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--inset)}
@@ -603,6 +609,8 @@ let OPEN_ENDED=false;
    published — and an empty map waiting for a dot that is never coming is the same
    ambiguity the app designs against everywhere else. The card is dropped instead. */
 let TREADMILL=false;
+/* Strength, Yoga and Sauna have neither a pace nor a distance: nothing here may show one. */
+let STILL=false;
 /* **The chart's x-axis is distance, until there isn't one.**
    Every series used to be keyed on kilometres, which held right up until GPS
    became optional. A treadmill run has no course, no recorded route and no km on
@@ -612,7 +620,7 @@ let TREADMILL=false;
    `axisPos` picks whichever this run is drawn against, so every interpolation and
    overlay below works unchanged in both modes. */
 function timeAxis(){
-  if(TREADMILL) return true;
+  if(TREADMILL || STILL) return true;
   return !(chartKm() > 0);
 }
 function axisMax(){
@@ -896,6 +904,7 @@ function setupPlan(plan){
   IS_WORKOUT = (plan.kind === "workout");
   OPEN_ENDED = plan.isOpenEnded === true;
   TREADMILL = plan.isTreadmill === true;
+  STILL = ["strength","yoga","sauna"].includes(plan.activityKind);
   // Not everything shared here is a race. The page called every activity one,
   // in the footer and at the finish, regardless of what the athlete declared.
   //
@@ -912,6 +921,11 @@ function setupPlan(plan){
   // spread turns both bounds into NaN — which silently blanks the profile.
   const elevs = PTS.map(p=>num(p.elevationM)).filter(e=>e!=null);
   if(elevs.length){ MINE = Math.min(...elevs); MAXE = Math.max(...elevs); }
+  if(plan.watch){
+    plan.raceName = T(plan.raceName);   // the sport's own name
+    document.body.classList.add("watch");
+    if(!TREADMILL) document.querySelector(".left-col").appendChild($("chart-card"));
+  }
   $("race-name").textContent = plan.raceName || T(IS_WORKOUT ? "Workout" : "Race");
   document.title = T("{0} · Live tracking", plan.raceName || T(IS_WORKOUT ? "Workout" : "Race"));
   const startTxt = (plan.startHour!=null) ? T("Start {0}", `${String(plan.startHour).padStart(2,"0")}:${String(plan.startMinute||0).padStart(2,"0")}`) : "";
@@ -935,6 +949,8 @@ async function refreshPlan(){
     const token=getToken();
     const plan = await rpc("public_plan", {token});
     if(plan && plan.raceName){
+      // A Watch's link is the athlete's own and stays the same: the next activity on it is a new page.
+      if(plan.watch && plan.startedAt!==PLAN.startedAt) return location.reload();
       if(plan.startedAt!==PLAN.startedAt){LIVE_ROUTE=null;LIVE_ROUTE_STAMP=null;LIVETRAIL=[];}
       PLAN=plan; refreshRoute(plan);
     }
@@ -1058,7 +1074,7 @@ function batteryChip(){
   const pct = Math.max(0, Math.min(100, Math.round(LAST.battery_pct)));
   const charging = !!LAST.battery_charging;
   const color = charging ? "var(--ok)" : pct < 10 ? "var(--live)" : pct < 20 ? "var(--temp)" : "var(--dim)";
-  return `<span class="batt" style="color:${color}" title="${T("Runner's phone battery")}">
+  return `<span class="batt" style="color:${color}" title="${T(PLAN.watch ? "Athlete's Watch battery" : "Runner's phone battery")}">
     <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="3"
       fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="3" width="${16*pct/100}"
       height="8" rx="1.5" fill="currentColor"/><rect x="22.5" y="5" width="2.5" height="4" rx="1"
@@ -1158,6 +1174,7 @@ function render(){
   // its place; it is the one figure here that still means something.
   const goal = chartKm();
   const prog = $("prog-wrap") || document.querySelector(".prog");
+  if(prog) prog.style.display = STILL ? "none" : "";
   if(OPEN_ENDED){
     if(prog) prog.classList.add("no-target");
     $("cur-km").textContent = km!=null ? (Math.abs(km) >= 100 ? String(Math.round(km)) : km.toFixed(1)) : "0";
@@ -1260,7 +1277,7 @@ function render(){
   // whole job is to report distance. Beyond 100 km the decimal stops earning its
   // place next to three digits.
   const kmFmt = (v)=> v==null ? "—" : (Math.abs(v) >= 100 ? String(Math.round(v)) : v.toFixed(1));
-  const primary = [
+  const primary = STILL ? [] : [
     // Current pace as the headline with the run average in the corner, matching
     // every sensor card and the app's live header. Falls back to the average for the
     // headline until the window has enough ticks — better than a dash on arrival.
@@ -1311,7 +1328,8 @@ function render(){
   // how far, full stop. Written as its own branch rather than a conditional
   // suffix, because "9.2/0 km" and "9.2/9.2 km" on a run with no target are both
   // inventions — one absurd, one worse for being plausible.
-  if(TOTKM) primary.push(statCard("Distance", `${kmFmt(km!=null?km:0)}/${kmFmt(chartKm())}`, "km", null, "accent"));
+  if(STILL){ /* no distance */ }
+  else if(TOTKM) primary.push(statCard("Distance", `${kmFmt(km!=null?km:0)}/${kmFmt(chartKm())}`, "km", null, "accent"));
   else if(OPEN_ENDED) primary.push(statCard("Distance", kmFmt(km!=null?km:0), "km", null, "accent"));
   // Checkpoints are a course's furniture, and an open run has no course. What it
   // does have is the start line, ticked automatically the moment the clock runs —
@@ -1328,6 +1346,7 @@ function render(){
     primary.push(statCard("Checkpoints", `${cpDone}/${cpsAll.length}`, "", cpSub, "accent", null, cpLoc));
   }
   $("stats-primary").innerHTML = primary.join("");
+  if(STILL) $("stats-primary").style.display = "none";   // the clock above is all there is
 
   // Conditions row. Every card is ALWAYS rendered — a missing reading shows "—"
   // with the reason underneath, rather than the whole box vanishing (which reads
@@ -1497,8 +1516,8 @@ function showMapsMenu(ev, loc){
    idea what they weigh. */
 function renderEnergy(){
   const card = $("energy-card");
-  const e = LAST && LAST.energy;
-  const kcalValid = e && isFinite(+e.kcal) && +e.kcal > 0;
+  const e = (LAST && LAST.energy) || (PLAN.watch ? {kcal:0} : null);
+  const kcalValid = PLAN.watch || e && isFinite(+e.kcal) && +e.kcal > 0;
 
   // Present from the start, not conjured when the first number arrives.
   //
@@ -1520,11 +1539,17 @@ function renderEnergy(){
       </div>
       <div class="energy-bar"></div>
       <p style="font-size:11px;color:var(--muted);margin:8px 0 0">${
-        T(pending ? "Counts up once the activity starts."
+         T(pending ? "Counts up once the activity starts."
                   : "No body weight on file — every figure here scales with it.")}</p>`;
     return;
   }
   card.style.display = "";
+  // The Watch measures the total and no split: one line, and the chart has the room below it.
+  if(!isFinite(+e.carbG) || !isFinite(+e.fatG)){
+    const rate = +e.kcal > 0 && LAST.elapsed_sec > 60 ? Math.round(+e.kcal / (LAST.elapsed_sec/3600)) : null;
+    card.innerHTML = `<h2 style="margin:0">${T("Energy burned")} <span class="r"><b style="font-size:20px;color:var(--text)">${Math.round(+e.kcal).toLocaleString()}</b> kcal${rate!=null?` · ${rate} kcal/h`:""}</span></h2>`;
+    return;
+  }
 
   const kcal = Math.round(+e.kcal), carb = Math.round(+e.carbG), fat = Math.round(+e.fatG);
   const inG = Math.round(+e.carbInG || 0);
